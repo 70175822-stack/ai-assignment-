@@ -1,0 +1,61 @@
+\documentclass[conference,a4paper,10pt]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,hyperref,xcolor}
+\newcommand{\TODO}[1]{\textcolor{red}{[#1]}}
+\newcommand{\safeinc}[1]{\IfFileExists{#1}{\includegraphics[width=\columnwidth]{#1}}{\fbox{missing: #1}}}
+\begin{document}
+\title{A2: Predicting Concrete Compressive Strength}
+\author{\IEEEauthorblockN{Muhammad Junaid}
+\IEEEauthorblockA{Roll No.\ 70175822, Section \TODO{section}\\
+AI-101 Introduction to Artificial Intelligence, Fall 2026, The University of Lahore\\
+GitHub: \url{https://github.com/\TODO{username}/AI101-ML-Assignment-70175822}}}
+\maketitle
+
+\begin{abstract}
+\TODO{Optional: one or two sentences. Delete if you need the space --- the 2-page limit is strict.}
+\end{abstract}
+
+\section{Introduction}
+\TODO{Context and why the problem matters; what you did; your main finding in one sentence, with the number from your notebook.}
+
+\section{Problem Statement}
+Input $X$: \TODO{...}. Output $y$: \TODO{...}. Task type: \TODO{classification / regression / seq2seq}. Success metric: MAE, RMSE, $R^2$. Constraints: \TODO{imbalance, cost of errors, ...}.
+
+\section{Dataset Used}
+UCI Concrete Compressive Strength~\cite{yeh1998}, id 165, CC BY 4.0. 1,030 samples, 8 numeric inputs, target strength in MPa. \TODO{How it was collected, licence, cleaning and preprocessing applied.}
+
+\section{Dataset Statistics}
+\begin{table}[h]\centering\caption{Dataset statistics.}\label{tab:stats}
+\begin{tabular}{lr}\toprule Item & Value\\\midrule
+Samples & \TODO{n}\\ Train / val / test & \TODO{sizes}\\ Features / target range & \TODO{...}\\ Missing values & \TODO{...}\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[h]\centering\safeinc{../figures/A2_pred_vs_actual_residuals.png}\caption{\TODO{EDA figure caption (axes labelled).}}\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Supervised learning. Models: Linear Regression, Polynomial+Ridge, Random Forest, Gradient Boosting, MLPRegressor. \TODO{Why these models.}
+\subsection{Data Split Approach}
+80/20 train/test (seed 42); 5-fold CV on the training set for tuning; engineered features (water/cement, $\log(1+\text{age})$) are stateless; scalers inside \texttt{Pipeline}.
+\subsection{Parameter Settings}
+\begin{table}[h]\centering\caption{Hyper-parameters (range $\rightarrow$ chosen).}\label{tab:hp}
+\begin{tabular}{ll}\toprule Model & Settings\\\midrule \TODO{model} & \TODO{range $\rightarrow$ chosen}\\\bottomrule\end{tabular}\end{table}
+
+\section{Results and Analysis}
+\begin{table}[h]\centering\caption{Test-set results (seed 42).}\label{tab:res}
+\begin{tabular}{lccc}\toprule Model & \TODO{m1} & \TODO{m2} & \TODO{m3}\\\midrule \TODO{copy from results/*.csv} & & &\\\bottomrule\end{tabular}\end{table}
+\TODO{Interpretation, ablation/comparison, error analysis with examples. Answer the task questions:}
+\begin{itemize}
+\item \TODO{Why does the linear baseline under-perform? Which assumption is violated?}
+\item \TODO{Did engineered features help every model or only some? Why?}
+\item \TODO{Where are the largest errors (young samples)? What does feature importance tell an engineer?}
+\end{itemize}
+
+\section{Conclusion}
+\TODO{Two or three sentences: what worked, what did not, what you would try next.}
+
+\section*{AI Use Disclosure}
+\TODO{Paste the final text from AI\_DISCLOSURE.md for this task. It must be accurate.}
+
+\begin{thebibliography}{9}
+\bibitem{yeh1998} I-C. Yeh, ``Modeling of strength of high-performance concrete using artificial neural networks,'' \emph{Cement and Concrete Research}, 28(12), 1998.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, 12, 2011.
+\end{thebibliography}
+\end{document}
