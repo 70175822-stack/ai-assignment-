@@ -5,7 +5,7 @@
 | Name | Muhammad Junaid |
 | Roll No. / SAP ID | 70175822 |
 | Section | **TODO** |
-| GitHub username | **TODO** |
+| GitHub username | 70175822-stack |
 
 ## Graded tasks (one per pool)
 | Pool | Task | Notebook | Report |
