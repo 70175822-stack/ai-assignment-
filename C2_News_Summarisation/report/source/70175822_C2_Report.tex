@@ -1,7 +1,7 @@
 \documentclass[conference,a4paper,10pt]{IEEEtran}
 \usepackage{graphicx,booktabs,amsmath,hyperref,xcolor}
 \newcommand{\TODO}[1]{\textcolor{red}{[#1]}}
-\newcommand{\safeinc}[1]{\IfFileExists{#1}{\includegraphics[width=\columnwidth]{#1}}{\fbox{missing: #1}}}
+\newcommand{\safeinc}[1]{\IfFileExists{#1}{\includegraphics[width=\columnwidth]{#1}}{\fbox{missing: \detokenize{#1}}}}
 \begin{document}
 \title{C2: Abstractive Summarisation of BBC News Articles (XSum)}
 \author{\IEEEauthorblockN{Muhammad Junaid}
